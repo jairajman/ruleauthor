@@ -1,0 +1,60 @@
+<h2>Rule Builder</h2>
+
+<form>
+  <!-- Source Section -->
+  <h3>Source</h3>
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Source Database</mat-label>
+    <mat-select>
+      <mat-option *ngFor="let db of ['rds_db']" [value]="db">{{ db }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Source Table</mat-label>
+    <mat-select>
+      <mat-option *ngFor="let table of ['customer_profile', 'customer_account', 'customer_activity']" [value]="table">{{ table }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Source Columns</mat-label>
+    <mat-select multiple>
+      <mat-option *ngFor="let column of ['age', 'gender', 'balance']" [value]="column">{{ column }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Transformation Section -->
+  <h3>Transformation</h3>
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Transformation Type</mat-label>
+    <mat-select>
+      <mat-option value="straight_move">Straight Move</mat-option>
+      <mat-option value="case">Case Statement</mat-option>
+      <mat-option value="formula">Formula</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Expression</mat-label>
+    <textarea matInput></textarea>
+  </mat-form-field>
+
+  <!-- Target Section -->
+  <h3>Target</h3>
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Target Table</mat-label>
+    <mat-select>
+      <mat-option value="customer_analytics">customer_analytics</mat-option>
+      <mat-option value="new">+ Create New Table</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="field">
+    <mat-label>Target Column</mat-label>
+    <input matInput placeholder="Enter target column name">
+  </mat-form-field>
+
+  <!-- Save Button -->
+  <button mat-raised-button color="primary">Save Rule</button>
+</form>
